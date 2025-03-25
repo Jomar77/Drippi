@@ -2,20 +2,17 @@ import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { CircleAlert, Droplet, ThermometerSun, Leaf } from 'lucide-react';
 
-const PlantWateringDashboard = () => {
-  // Simulated data for demonstration
+const Layout = () => {
   const [sensorData, setSensorData] = useState([
     { time: '9:00', soilMoisture: 35, airTemp: 22, wateringStatus: 'Dry' },
     { time: '10:00', soilMoisture: 40, airTemp: 23, wateringStatus: 'Dry' },
     { time: '11:00', soilMoisture: 45, airTemp: 24, wateringStatus: 'Watering' },
     { time: '12:00', soilMoisture: 65, airTemp: 25, wateringStatus: 'Moist' },
-    { time: '13:00', soilMoisture: 70, airTemp: 26, wateringStatus: 'Moist' },
+    { time: '13:00', soilMoisture: 45, airTemp: 26, wateringStatus: 'Watering' },
   ]);
 
-  // Current sensor readings (latest data point)
   const currentReading = sensorData[sensorData.length - 1];
 
-  // Determine status color and icon
   const getStatusColor = (status) => {
     switch(status) {
       case 'Watering': return 'badge-primary';
@@ -32,7 +29,6 @@ const PlantWateringDashboard = () => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        {/* Temperature Card */}
         <div className="card bg-base-100 shadow-xl">
           <div className="card-body items-center text-center">
             <div className="card-title flex items-center">
@@ -45,7 +41,6 @@ const PlantWateringDashboard = () => {
           </div>
         </div>
 
-        {/* Soil Moisture Card */}
         <div className="card bg-base-100 shadow-xl">
           <div className="card-body items-center text-center">
             <div className="card-title flex items-center">
@@ -58,7 +53,6 @@ const PlantWateringDashboard = () => {
           </div>
         </div>
 
-        {/* Watering Status Card */}
         <div className="card bg-base-100 shadow-xl">
           <div className="card-body items-center text-center">
             <div className="card-title flex items-center">
@@ -72,7 +66,6 @@ const PlantWateringDashboard = () => {
         </div>
       </div>
 
-      {/* Chart Card */}
       <div className="card bg-base-100 shadow-xl">
         <div className="card-body">
           <h2 className="card-title">Sensor Readings Over Time</h2>
@@ -103,4 +96,4 @@ const PlantWateringDashboard = () => {
   );
 };
 
-export default PlantWateringDashboard;
+export default Layout;
