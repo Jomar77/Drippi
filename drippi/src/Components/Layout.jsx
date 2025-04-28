@@ -8,7 +8,7 @@ const Layout = () => {
     { time: '10:00', soilMoisture: 40, airTemp: 23, wateringStatus: 'Dry' },
     { time: '11:00', soilMoisture: 45, airTemp: 24, wateringStatus: 'Watering' },
     { time: '12:00', soilMoisture: 65, airTemp: 25, wateringStatus: 'Moist' },
-    { time: '13:00', soilMoisture: 45, airTemp: 26, wateringStatus: 'Watering' },
+    { time: '13:00', soilMoisture: 70, airTemp: 28, wateringStatus: 'Watering' },
   ]);
 
   const currentReading = sensorData[sensorData.length - 1];
