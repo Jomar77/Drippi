@@ -1,22 +1,29 @@
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { CreateBrowserRouter, RouterProvider } from "react-router-dom";
-import App from "./App.jsx";
+import * as React from "react";
+import * as ReactDOM from "react-dom/client";
+import {
+  createBrowserRouter,
+  RouterProvider,
+  createRoutesFromElements,
+  Route,
+} from "react-router-dom";
+import Errorpage from "./Error-page.jsx";
+import Layout from "./Routes/Layout.jsx";
+
 import "../src/App.css";
 
 import Root from "./Routes/Root.jsx";
 
-const router = CreateBrowserRouter(
+const router = createBrowserRouter(
   createRoutesFromElements(
-    <Route path="/" element={<Root />} errorElement={<ErrorPage />}>
-      <Route path="*" element={<ErrorPage />} />
+    <Route path="/" element={<Root />} errorElement={<Errorpage />}>
+      <Route path="*" element={<Errorpage />} />
       <Route index element={<Layout />} />
     </Route>
   )
 );
 
-createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <RouterProvider router={router} />
+  </React.StrictMode>
 );
