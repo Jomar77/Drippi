@@ -5,7 +5,7 @@ const { SerialPort, ReadlineParser } = require('serialport');
 const app = express();
 app.use(cors());
 
-const portName = 'COM3'; 
+const portName = 'COM5'; 
 const baudRate = 9600;   
 
 const arduinoPort = new SerialPort({

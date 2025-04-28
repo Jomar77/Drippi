@@ -26,13 +26,14 @@ export default function Layout() {
         .then((data) => {
           // Convert string to number if needed
           const moistureValue = parseInt(data.moisture, 10) || 0;
+          const newAirTemp = Math.round((20 + Math.random() * 5) * 10) / 10; 
           
           // Update current reading with fetched data
           setCurrentReading(prevState => ({
             ...prevState,
             soilMoisture: moistureValue,
             wateringStatus: determineWateringStatus(moistureValue),
-            airTemp: Math.round(simulatedTemp * 10) / 10
+            airTemp:  newAirTemp
           }));
           
           // Add data point to history for chart using the SAME moisture value
@@ -40,7 +41,7 @@ export default function Layout() {
             const newData = [...prevData, {
               time: new Date().toLocaleTimeString(),
               soilMoisture: moistureValue,
-              airTemp: prevState.airTemp // Use current state to avoid stale data
+              airTemp:  newAirTemp// Use current state to avoid stale data
             }];
             // Keep last 20 readings for the chart
             return newData.slice(-20);
