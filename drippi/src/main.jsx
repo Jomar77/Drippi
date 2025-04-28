@@ -10,6 +10,7 @@ const router = CreateBrowserRouter(
   createRoutesFromElements(
     <Route path="/" element={<Root />} errorElement={<ErrorPage />}>
       <Route path="*" element={<ErrorPage />} />
+      <Route index element={<Layout />} />
     </Route>
   )
 );

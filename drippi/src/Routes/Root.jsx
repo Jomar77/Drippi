@@ -1,8 +1,12 @@
+import { Outlet } from "react-router-dom";
+import Header from "../Components/Header";
+import Layout from "../Components/Layout";
+
 export default function Root() {
-    return (
-        <div>
-        <h1>Welcome to Drippi!</h1>
-        <p>Your one-stop solution for all your drippy needs.</p>
-        </div>
-    );
-    }
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  );
+}
