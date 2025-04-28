@@ -1,0 +1,22 @@
+import React from "react";
+import { Leaf } from "lucide-react";
+import { getStatusColor } from "../utils/sensorUtils";
+
+export default function MoistureSensorCard({ sensorNumber, value, status }) {
+  return (
+    <div className="card bg-base-100 shadow-xl">
+      <div className="card-body items-center text-center">
+        <div className="card-title flex items-center">
+          <Leaf className="mr-2" />
+          Soil Moisture Sensor {sensorNumber}
+        </div>
+        <div className={`text-4xl font-bold ${sensorNumber === 1 ? 'text-secondary' : 'text-accent'}`}>
+          {value}%
+        </div>
+        <div className={`badge ${getStatusColor(status)} gap-2 mt-2`}>
+          {status}
+        </div>
+      </div>
+    </div>
+  );
+}
