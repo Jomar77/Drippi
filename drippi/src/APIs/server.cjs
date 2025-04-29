@@ -4,11 +4,9 @@ const { ReadlineParser } = require('@serialport/parser-readline');
 const cors = require('cors');
 
 const app = express();
-app.use(cors());
-
-// Change COM port and baud rate to match your Arduino setup
+app.use(cors({ origin: '*' })); 
 const port = new SerialPort({
-  path: 'COM5', // Change to your Arduino's port
+  path: '/dev/ttyACM0', 
   baudRate: 9600
 });
 
@@ -22,7 +20,6 @@ let sensorData = {
 let lineCount = 0;
 
 parser.on('data', (data) => {
-  // Each alternate line contains different sensor data
   if (lineCount % 2 === 0) {
     sensorData.moisture = parseInt(data.trim(), 10);
   } else {
@@ -33,11 +30,15 @@ parser.on('data', (data) => {
 });
 
 app.get('/api/moisture', (req, res) => {
-  console.log('API request received. Sending:', sensorData);
+  console.log('API request received from:', req.ip);
   res.json(sensorData);
 });
 
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', time: new Date().toISOString() });
+});
+
 const SERVER_PORT = 3001;
-app.listen(SERVER_PORT, () => {
+app.listen(SERVER_PORT, '0.0.0.0', () => { // Listen on all network interfaces
   console.log(`Server running on port ${SERVER_PORT}`);
 });
