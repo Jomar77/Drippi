@@ -6,6 +6,7 @@ export default function TemperatureCard({ temperature }) {
     <div className="card bg-base-100 shadow-xl col-span-1 md:col-span-2">
       <div className="card-body items-center text-center">
         <div className="card-title flex items-center">
+          {/* Used ThermometerSun icon from lucide-react: https://lucide.dev/icons/thermometer-sun */}
           <ThermometerSun className="mr-2" />
           Temperature
         </div>

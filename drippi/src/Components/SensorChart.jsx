@@ -15,6 +15,7 @@ export default function SensorChart({ data }) {
     <div className="card bg-base-100 shadow-xl">
       <div className="card-body">
         <h2 className="card-title">Soil Moisture Readings Over Time</h2>
+        {/* Used Recharts for the line chart: https://recharts.org/en-US/examples */}
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />

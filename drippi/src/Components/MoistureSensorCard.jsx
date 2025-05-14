@@ -7,6 +7,7 @@ export default function MoistureSensorCard({ sensorNumber, value, status }) {
     <div className="card bg-base-100 shadow-xl">
       <div className="card-body items-center text-center">
         <div className="card-title flex items-center">
+          {/* Used Leaf icon from lucide-react: https://lucide.dev/icons/leaf */}
           <Leaf className="mr-2" />
           Soil Moisture Sensor {sensorNumber}
         </div>
