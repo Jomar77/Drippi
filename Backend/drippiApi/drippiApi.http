@@ -1,0 +1,6 @@
+@drippiApi_HostAddress = http://localhost:5228
+
+GET {{drippiApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

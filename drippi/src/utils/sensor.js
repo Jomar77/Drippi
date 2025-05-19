@@ -1,5 +1,4 @@
-// Calibration values - adjust based on sensor readings
-const AIR_VALUE = 550;  
+const AIR_VALUE = 550;  // got this from manually testing the sensor
 const WATER_VALUE = 200;
 
 export function determineWateringStatus(moisturePercentage) {
