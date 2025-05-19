@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("drippiApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+936dc8afc38e8aeef061cd14540b2b77e82eeaa3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+894f72c368da6ad151c7f4d14ca47c3b3921d6df")]
 [assembly: System.Reflection.AssemblyProductAttribute("drippiApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("drippiApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
