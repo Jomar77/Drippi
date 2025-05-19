@@ -4,9 +4,9 @@ namespace drippiApi.Models;
 
 public class Sensor
 {
-    public int sensorId { get; set; }
-    public string name { get; set; }
+    public int SensorId { get; set; }
+    public required string Name { get; set; }
 
-    public List<SoilData> soilData { get; set; } 
+    public List<SoilData> SoilData { get; set; } = new List<SoilData>();
 
 }

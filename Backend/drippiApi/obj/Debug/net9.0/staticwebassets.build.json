@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "EM+yKxY82lU3zrRX77+Do2ttbWD9V06tvkeaOne+L9I=",
+  "Source": "drippiApi",
+  "BasePath": "_content/drippiApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

@@ -6,9 +6,9 @@ using drippiApi.Enums;
 public class SoilData
 {
     public int SoilDataId { get; set; }
-    public DateTime date { get; set; }
-    public double value { get; set; }
-    public SensorType sensorType { get; set; }
-
-    public int sensorId { get; set; }
+    public DateTime Date { get; set; }
+    public double Value { get; set; }
+    public SensorType SensorType { get; set; }
+    public int SensorId { get; set; }
+    public Sensor Sensor { get; set; }
 }
