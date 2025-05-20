@@ -9,8 +9,15 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import useLiveSoilData from "../hooks/useLiveSoilData";
 
-export default function SensorChart({ data }) {
+export default function SensorChartWrapper() {
+  const data = useLiveSoilData();
+
+  return <SensorChart data={data} />;
+}
+
+function SensorChart({ data }) {
   return (
     <div className="card bg-base-100 shadow-xl">
       <div className="card-body">

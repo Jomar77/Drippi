@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using drippiApi.Models;
+using drippiApi.DTOs;
 
 namespace drippiApi.Controllers
 {
@@ -22,14 +23,21 @@ namespace drippiApi.Controllers
 
         // GET: api/Sensor
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Sensor>>> GetSensors()
+        public async Task<ActionResult<IEnumerable<SensorDTO>>> GetSensors()
         {
-            return await _context.Sensors.ToListAsync();
+            var sensors = await _context.Sensors.ToListAsync();
+            var dtoList = sensors.Select(s => new SensorDTO
+            {
+                SensorId = s.SensorId,
+                Name = s.Name
+            }).ToList();
+
+            return dtoList;
         }
 
         // GET: api/Sensor/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Sensor>> GetSensor(int id)
+        public async Task<ActionResult<SensorDTO>> GetSensor(int id)
         {
             var sensor = await _context.Sensors.FindAsync(id);
 
@@ -38,20 +46,31 @@ namespace drippiApi.Controllers
                 return NotFound();
             }
 
-            return sensor;
+            var dto = new SensorDTO
+            {
+                SensorId = sensor.SensorId,
+                Name = sensor.Name
+            };
+
+            return dto;
         }
 
         // PUT: api/Sensor/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutSensor(int id, Sensor sensor)
+        public async Task<IActionResult> PutSensor(int id, SensorDTO sensorDto)
         {
-            if (id != sensor.SensorId)
+            if (id != sensorDto.SensorId)
             {
                 return BadRequest();
             }
 
-            _context.Entry(sensor).State = EntityState.Modified;
+            var sensor = await _context.Sensors.FindAsync(id);
+            if (sensor == null)
+            {
+                return NotFound();
+            }
+
+            sensor.Name = sensorDto.Name;
 
             try
             {
@@ -73,14 +92,20 @@ namespace drippiApi.Controllers
         }
 
         // POST: api/Sensor
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Sensor>> PostSensor(Sensor sensor)
+        public async Task<ActionResult<SensorDTO>> PostSensor(SensorDTO sensorDto)
         {
+            var sensor = new Sensor
+            {
+                Name = sensorDto.Name
+            };
+
             _context.Sensors.Add(sensor);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetSensor", new { id = sensor.SensorId }, sensor);
+            sensorDto.SensorId = sensor.SensorId;
+
+            return CreatedAtAction("GetSensor", new { id = sensor.SensorId }, sensorDto);
         }
 
         // DELETE: api/Sensor/5

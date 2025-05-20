@@ -22,4 +22,5 @@ export function getStatusColor(status) {
     case "Moist": return "badge-success";
     default: return "badge-neutral";
   }
+  
 }

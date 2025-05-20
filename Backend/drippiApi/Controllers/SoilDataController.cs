@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using drippiApi.Models;
+using drippiApi.DTOs;
 
 namespace drippiApi.Controllers
 {
@@ -22,36 +23,63 @@ namespace drippiApi.Controllers
 
         // GET: api/SoilData
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SoilData>>> GetSoilData()
+        public async Task<ActionResult<IEnumerable<SoilDataDTO>>> GetSoilData()
         {
-            return await _context.SoilData.ToListAsync();
+            var soilDataList = await _context.SoilData.ToListAsync();
+            var dtoList = soilDataList.Select(sd => new SoilDataDTO
+            {
+                SoilDataId = sd.SoilDataId,
+                Date = sd.Date,
+                Value = sd.Value,
+                SensorType = sd.SensorType,
+                SensorId = sd.SensorId
+            }).ToList();
+
+            return dtoList;
         }
 
         // GET: api/SoilData/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<SoilData>> GetSoilData(int id)
+        public async Task<ActionResult<SoilDataDTO>> GetSoilData(int id)
         {
-            var soilData = await _context.SoilData.FindAsync(id);
+            var sd = await _context.SoilData.FindAsync(id);
 
+            if (sd == null)
+            {
+                return NotFound();
+            }
+
+            var dto = new SoilDataDTO
+            {
+                SoilDataId = sd.SoilDataId,
+                Date = sd.Date,
+                Value = sd.Value,
+                SensorType = sd.SensorType,
+                SensorId = sd.SensorId
+            };
+
+            return dto;
+        }
+
+        // PUT: api/SoilData/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutSoilData(int id, SoilDataDTO soilDataDto)
+        {
+            if (id != soilDataDto.SoilDataId)
+            {
+                return BadRequest();
+            }
+
+            var soilData = await _context.SoilData.FindAsync(id);
             if (soilData == null)
             {
                 return NotFound();
             }
 
-            return soilData;
-        }
-
-        // PUT: api/SoilData/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutSoilData(int id, SoilData soilData)
-        {
-            if (id != soilData.SoilDataId)
-            {
-                return BadRequest();
-            }
-
-            _context.Entry(soilData).State = EntityState.Modified;
+            soilData.Date = soilDataDto.Date;
+            soilData.Value = soilDataDto.Value;
+            soilData.SensorType = soilDataDto.SensorType;
+            soilData.SensorId = soilDataDto.SensorId;
 
             try
             {
@@ -73,14 +101,23 @@ namespace drippiApi.Controllers
         }
 
         // POST: api/SoilData
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<SoilData>> PostSoilData(SoilData soilData)
+        public async Task<ActionResult<SoilDataDTO>> PostSoilData(SoilDataDTO soilDataDto)
         {
+            var soilData = new SoilData
+            {
+                Date = soilDataDto.Date,
+                Value = soilDataDto.Value,
+                SensorType = soilDataDto.SensorType,
+                SensorId = soilDataDto.SensorId
+            };
+
             _context.SoilData.Add(soilData);
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction("GetSoilData", new { id = soilData.SoilDataId }, soilData);
+            soilDataDto.SoilDataId = soilData.SoilDataId;
+
+            return CreatedAtAction("GetSoilData", new { id = soilData.SoilDataId }, soilDataDto);
         }
 
         // DELETE: api/SoilData/5
