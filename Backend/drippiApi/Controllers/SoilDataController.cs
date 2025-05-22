@@ -61,6 +61,27 @@ namespace drippiApi.Controllers
             return dto;
         }
 
+        // GET: api/SoilData/latest/100
+        [HttpGet("latest/{count}")]
+        public async Task<ActionResult<IEnumerable<SoilDataDTO>>> GetLatestSoilData(int count)
+        {
+            var soilDataList = await _context.SoilData
+                .OrderByDescending(sd => sd.Date)
+                .Take(count)
+                .ToListAsync();
+
+            var dtoList = soilDataList.Select(sd => new SoilDataDTO
+            {
+                SoilDataId = sd.SoilDataId,
+                Date = sd.Date,
+                Value = sd.Value,
+                SensorType = sd.SensorType,
+                SensorId = sd.SensorId
+            }).ToList();
+
+            return dtoList;
+        }
+
         // PUT: api/SoilData/5
         [HttpPut("{id}")]
         public async Task<IActionResult> PutSoilData(int id, SoilDataDTO soilDataDto)

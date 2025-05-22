@@ -9,7 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
-import useLiveSoilData from "../hooks/useLiveSoilData";
+import useLiveSoilData from "../Hooks/SensorHook";
 
 export default function SensorChartWrapper() {
   const data = useLiveSoilData();

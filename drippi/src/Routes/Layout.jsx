@@ -1,11 +1,20 @@
 import React from "react";
-import useSensorData from "../hooks/useSensorData";
+import useSensorData from "../Hooks/SensorHook";
 import MoistureSensorCard from "../components/MoistureSensorCard";
 import TemperatureCard from "../components/TemperatureCard";
 import SensorChart from "../components/SensorChart";
 
 export default function Layout() {
-  const { currentReading, sensorData, connectionStatus } = useSensorData();
+  const { currentReading = {}, sensorData, connectionStatus } = useSensorData();
+
+  // Provide default values to avoid undefined errors
+  const {
+    soilMoisture1 = 0,
+    soilMoisture2 = 0,
+    wateringStatus1 = "",
+    wateringStatus2 = "",
+    temperature = 0,
+  } = currentReading || {};
 
   return (
     <div className="container mx-auto px-4 py-6 max-w-4xl">
@@ -27,20 +36,20 @@ export default function Layout() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <MoistureSensorCard 
           sensorNumber={1} 
-          value={currentReading.soilMoisture1} 
-          status={currentReading.wateringStatus1}
+          value={soilMoisture1} 
+          status={wateringStatus1}
           connectionStatus={connectionStatus}
         />
         
         <MoistureSensorCard 
           sensorNumber={2} 
-          value={currentReading.soilMoisture2} 
-          status={currentReading.wateringStatus2}
+          value={soilMoisture2} 
+          status={wateringStatus2}
           connectionStatus={connectionStatus}
         />
         
         <TemperatureCard 
-          temperature={currentReading.temperature}
+          temperature={temperature}
           connectionStatus={connectionStatus}
         />
       </div>

@@ -1,6 +1,6 @@
 import React from "react";
 import { Leaf } from "lucide-react";
-import { getStatusColor } from "../utils/sensorUtils";
+import { getStatusColor } from "../utils/sensor";
 
 export default function MoistureSensorCard({ sensorNumber, value, status }) {
   return (

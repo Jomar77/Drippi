@@ -1,8 +1,7 @@
-
-const API_BASE = "http://localhost:5000/api/SoilData"; // Change port if needed
+const API_URL = "http://localhost:5228/api/SoilData/latest/20"; 
 
 export async function getAllSoilData() {
-    const response = await fetch(API_BASE);
+    const response = await fetch(API_URL);
     if (!response.ok) throw new Error("Failed to fetch soil data");
     return response.json();
 }
