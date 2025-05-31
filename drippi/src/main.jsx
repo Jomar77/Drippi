@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import Errorpage from "./Error-page.jsx";
 import Layout from "./Routes/Layout.jsx";
+import { SensorDataProvider } from "./Context/SensorDataContext.jsx";
 
 import "../src/App.css";
 
@@ -24,6 +25,8 @@ const router = createBrowserRouter(
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <SensorDataProvider>
+      <RouterProvider router={router} />
+    </SensorDataProvider>
   </React.StrictMode>
 );

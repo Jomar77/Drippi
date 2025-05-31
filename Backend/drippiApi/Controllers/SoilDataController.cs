@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using drippiApi.Models;
-using drippiApi.DTOs;
+using drippiApi.Services;
 
 namespace drippiApi.Controllers
 {
@@ -15,32 +15,25 @@ namespace drippiApi.Controllers
     public class SoilDataController : ControllerBase
     {
         private readonly DrippiDbContext _context;
+        private readonly SerialService _serialservice;
+        
 
-        public SoilDataController(DrippiDbContext context)
+        public SoilDataController(DrippiDbContext context, SerialService serialService)
         {
             _context = context;
+            _serialservice = serialService;
         }
 
         // GET: api/SoilData
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<SoilDataDTO>>> GetSoilData()
+        public async Task<ActionResult<IEnumerable<SoilData>>> GetSoilData()
         {
-            var soilDataList = await _context.SoilData.ToListAsync();
-            var dtoList = soilDataList.Select(sd => new SoilDataDTO
-            {
-                SoilDataId = sd.SoilDataId,
-                Date = sd.Date,
-                Value = sd.Value,
-                SensorType = sd.SensorType,
-                SensorId = sd.SensorId
-            }).ToList();
-
-            return dtoList;
+            return await _context.SoilData.ToListAsync();
         }
 
         // GET: api/SoilData/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<SoilDataDTO>> GetSoilData(int id)
+        public async Task<ActionResult<SoilData>> GetSoilData(int id)
         {
             var sd = await _context.SoilData.FindAsync(id);
 
@@ -49,58 +42,41 @@ namespace drippiApi.Controllers
                 return NotFound();
             }
 
-            var dto = new SoilDataDTO
-            {
-                SoilDataId = sd.SoilDataId,
-                Date = sd.Date,
-                Value = sd.Value,
-                SensorType = sd.SensorType,
-                SensorId = sd.SensorId
-            };
-
-            return dto;
+            return sd;
         }
 
         // GET: api/SoilData/latest/100
         [HttpGet("latest/{count}")]
-        public async Task<ActionResult<IEnumerable<SoilDataDTO>>> GetLatestSoilData(int count)
+        public async Task<ActionResult<List<SoilData>>> GetLatestSoilData(int count)
         {
             var soilDataList = await _context.SoilData
                 .OrderByDescending(sd => sd.Date)
                 .Take(count)
                 .ToListAsync();
 
-            var dtoList = soilDataList.Select(sd => new SoilDataDTO
-            {
-                SoilDataId = sd.SoilDataId,
-                Date = sd.Date,
-                Value = sd.Value,
-                SensorType = sd.SensorType,
-                SensorId = sd.SensorId
-            }).ToList();
-
-            return dtoList;
+            return soilDataList;
         }
 
         // PUT: api/SoilData/5
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutSoilData(int id, SoilDataDTO soilDataDto)
+        public async Task<IActionResult> PutSoilData(int id, SoilData soilData)
         {
-            if (id != soilDataDto.SoilDataId)
+            if (id != soilData.SoilDataId)
             {
                 return BadRequest();
             }
 
-            var soilData = await _context.SoilData.FindAsync(id);
-            if (soilData == null)
+            var existing = await _context.SoilData.FindAsync(id);
+
+            if (existing == null)
             {
                 return NotFound();
             }
 
-            soilData.Date = soilDataDto.Date;
-            soilData.Value = soilDataDto.Value;
-            soilData.SensorType = soilDataDto.SensorType;
-            soilData.SensorId = soilDataDto.SensorId;
+            existing.Date = soilData.Date;
+            existing.Value = soilData.Value;
+            existing.SensorType = soilData.SensorType;
+            existing.SensorId = soilData.SensorId;
 
             try
             {
@@ -123,22 +99,12 @@ namespace drippiApi.Controllers
 
         // POST: api/SoilData
         [HttpPost]
-        public async Task<ActionResult<SoilDataDTO>> PostSoilData(SoilDataDTO soilDataDto)
+        public async Task<ActionResult<SoilData>> PostSoilData(SoilData soilData)
         {
-            var soilData = new SoilData
-            {
-                Date = soilDataDto.Date,
-                Value = soilDataDto.Value,
-                SensorType = soilDataDto.SensorType,
-                SensorId = soilDataDto.SensorId
-            };
-
             _context.SoilData.Add(soilData);
             await _context.SaveChangesAsync();
 
-            soilDataDto.SoilDataId = soilData.SoilDataId;
-
-            return CreatedAtAction("GetSoilData", new { id = soilData.SoilDataId }, soilDataDto);
+            return CreatedAtAction("GetSoilData", new { id = soilData.SoilDataId }, soilData);
         }
 
         // DELETE: api/SoilData/5
@@ -146,6 +112,7 @@ namespace drippiApi.Controllers
         public async Task<IActionResult> DeleteSoilData(int id)
         {
             var soilData = await _context.SoilData.FindAsync(id);
+
             if (soilData == null)
             {
                 return NotFound();
@@ -155,6 +122,15 @@ namespace drippiApi.Controllers
             await _context.SaveChangesAsync();
 
             return NoContent();
+        }
+
+        // POST: api/SoilData/water-now
+        [HttpPost("water-now")]
+        public ActionResult<bool> WaterNow([FromBody] string command)
+        {
+            _serialService.SendWaterNowCommand();
+
+            return true;
         }
 
         private bool SoilDataExists(int id)

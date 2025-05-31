@@ -1,8 +1,17 @@
 import React from "react";
 import { Leaf } from "lucide-react";
-import { getStatusColor } from "../utils/sensor";
+import { determineWateringStatus, getStatusColor } from "../utils/sensor";
+import { useSensorDataContext } from "../Context/SensorDataContext";
 
-export default function MoistureSensorCard({ sensorNumber, value, status }) {
+export default function MoistureSensorCard({ sensorNumber }) {
+  const { sensorData } = useSensorDataContext();
+  console.log(sensorData[sensorData.length - 1]);
+
+  const latest = sensorData && sensorData.length > 0 ? sensorData[sensorData.length - 1] : {};
+  const value = sensorNumber === 1 ? latest.soilMoisture1 : latest.soilMoisture2;
+  var status = determineWateringStatus(value);
+
+
   return (
     <div className="card bg-base-100 shadow-xl">
       <div className="card-body items-center text-center">
