@@ -2,10 +2,10 @@ import React from "react";
 
 async function handleWaterNow() {
   
-    await fetch("http://localhost:5228/api/Sensor/water-now", {
+    await fetch("http://localhost:5228/api/pump/waternow", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify("water-now"),
+      body: JSON.stringify("waternow"),
     });
     alert("Watering started!");
 

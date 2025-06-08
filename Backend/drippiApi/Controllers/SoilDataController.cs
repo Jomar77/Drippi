@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using drippiApi.Models;
-using drippiApi.Services;
 
 namespace drippiApi.Controllers
 {
@@ -15,13 +14,10 @@ namespace drippiApi.Controllers
     public class SoilDataController : ControllerBase
     {
         private readonly DrippiDbContext _context;
-        private readonly SerialService _serialservice;
-        
 
-        public SoilDataController(DrippiDbContext context, SerialService serialService)
+        public SoilDataController(DrippiDbContext context)
         {
             _context = context;
-            _serialservice = serialService;
         }
 
         // GET: api/SoilData
@@ -124,15 +120,7 @@ namespace drippiApi.Controllers
             return NoContent();
         }
 
-        // POST: api/SoilData/water-now
-        [HttpPost("water-now")]
-        public ActionResult<bool> WaterNow([FromBody] string command)
-        {
-            _serialService.SendWaterNowCommand();
-
-            return true;
-        }
-
+       
         private bool SoilDataExists(int id)
         {
             return _context.SoilData.Any(e => e.SoilDataId == id);

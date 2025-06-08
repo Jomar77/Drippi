@@ -10,5 +10,5 @@ public class SoilData
     public double Value { get; set; }
     public SensorType SensorType { get; set; }
     public int SensorId { get; set; }
-    public Sensor Sensor { get; set; }
+    public Sensor? Sensor { get; set; }
 }

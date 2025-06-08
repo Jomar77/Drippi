@@ -1,26 +1,25 @@
 import React from "react";
 import { useSensorDataContext } from "../Context/SensorDataContext";
 import MoistureSensorCard from "../components/MoistureSensorCard";
-import TemperatureCard from "../components/TemperatureCard";
 import SensorChart from "../Components/SensorChart";
 
 export default function Layout() {
   const { sensorData, loading } = useSensorDataContext();
-  // Determine connection status based on data
   const connectionStatus = loading
     ? "connecting"
     : sensorData && sensorData.length > 0
     ? "connected"
     : "disconnected";
 
-  // Optionally, extract the latest reading for cards
-  const latest = sensorData && sensorData.length > 0 ? sensorData[sensorData.length - 1] : {};
+  const latest =
+    sensorData && sensorData.length > 0
+      ? sensorData[sensorData.length - 1]
+      : {};
   const {
     soilMoisture1 = 0,
     soilMoisture2 = 0,
     wateringStatus1 = "",
     wateringStatus2 = "",
-    temperature = 0,
   } = latest || {};
 
   return (
@@ -62,10 +61,6 @@ export default function Layout() {
           sensorNumber={2}
           value={soilMoisture2}
           status={wateringStatus2}
-          connectionStatus={connectionStatus}
-        />
-        <TemperatureCard
-          temperature={temperature}
           connectionStatus={connectionStatus}
         />
       </div>
