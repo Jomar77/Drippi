@@ -1,7 +1,6 @@
 import React from "react";
 import { useSensorDataContext } from "../Context/SensorDataContext";
-import MoistureSensorCard from "../components/MoistureSensorCard";
-import TemperatureCard from "../components/TemperatureCard";
+import MoistureSensorCard from "../Components/MoistureSensorCard";
 import SensorChart from "../Components/SensorChart";
 
 export default function Layout() {
@@ -20,7 +19,6 @@ export default function Layout() {
     soilMoisture2 = 0,
     wateringStatus1 = "",
     wateringStatus2 = "",
-    temperature = 0,
   } = latest || {};
 
   return (
@@ -62,10 +60,6 @@ export default function Layout() {
           sensorNumber={2}
           value={soilMoisture2}
           status={wateringStatus2}
-          connectionStatus={connectionStatus}
-        />
-        <TemperatureCard
-          temperature={temperature}
           connectionStatus={connectionStatus}
         />
       </div>
