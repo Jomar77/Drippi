@@ -7,7 +7,7 @@ A soil moisture monitor for plants. A microcontroller with two moisture sensors 
 | Folder | What it is |
 |---|---|
 | `Backend/drippiApi/` | ASP.NET Core (.NET 9) Web API with Entity Framework Core and SQL Server LocalDB. A background service reads two lines per reading from serial port `COM13` at 9600 baud (one value per sensor) and saves them. |
-| `drippi/` | React 19 + Vite + Tailwind + daisyUI dashboard with a card per moisture sensor and a chart of recent readings (Recharts). `TemperatureCard.jsx` is an empty placeholder. |
+| `drippi/` | React 19 + Vite + Tailwind + daisyUI dashboard with a card per moisture sensor and a chart of recent readings (Recharts). |
 
 The dashboard turns a raw sensor value into a percentage using two calibration points in `drippi/src/utils/sensor.js` (550 in dry air, 200 in water), then labels it Dry (under 20%), Watering, or Moist (80% and up).
 
